@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795912215462,
+      "tag": "0000_forma_mvp",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795912544458,
+      "tag": "0001_forma_security_indexes",
+      "breakpoints": true
+    }
+  ]
+}

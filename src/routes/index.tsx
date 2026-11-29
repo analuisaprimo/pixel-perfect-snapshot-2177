@@ -1,23 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute } from '@tanstack/react-router';
+import { Activity, ArrowUpRight, Moon, Droplets, Footprints, Plus, Sparkles, CalendarDays, Check } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
+import { useForma } from '@/components/forma/provider';
+import { Ring, WorkoutCover, NutritionCard, StreakCard } from '@/components/forma/widgets';
+import { localDay, readiness } from '@/lib/forma';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
+export const Route=createFileRoute('/')({head:()=>({meta:[{title:'FORMA — Hoje, um passo por você'},{name:'description',content:'Seu treino, alimentação e prontidão em um só lugar. Construa sua evolução com o FORMA.'},{property:'og:title',content:'FORMA — Hoje, um passo por você'},{property:'og:description',content:'Seu treino, alimentação e prontidão em um só lugar.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Today});
+function Today(){
+ const {profile,checkins,user,setModal,updateDemo,refresh,demo}=useForma();const checkin=checkins.find(c=>c.day===localDay());const score=checkin?readiness(checkin.sleep,checkin.energy,checkin.soreness):0;const water=checkin?.water??0;
+ async function addWater(){if(!checkin){setModal('checkin');return}const next=Math.min(water+250,4000);try{if(user){const r=await supabase.from('checkins').update({water:next}).eq('id',checkin.id);if(r.error)throw r.error;await refresh()}else updateDemo({checkins:checkins.map(c=>c.id===checkin.id?{...c,water:next}:c)});toast.success('+250 ml. Seu corpo agradece!')}catch{toast.error('Não foi possível salvar a água.')}}
+ return <><div className="greeting"><div><p className="eyebrow">CADA DIA É UM NOVO COMEÇO</p><h1>Vamos nessa, {profile.name||'você'}<span>.</span></h1><p className="subtle">Pequenas ações. Grandes transformações.</p></div><div className="date-pill"><CalendarDays size={14}/><span>Hoje</span></div></div><div className="dashboard-grid"><div className="dashboard-column"><section className="panel ready-panel"><div className="panel-header"><h2><Activity size={16} className="text-primary"/> Prontidão de hoje</h2><span className="small-label">Seu corpo fala.</span></div><div className="readiness-body"><Ring value={score} label={checkin?`${score}%`:'—'} caption="PRONTIDÃO"/><div className="readiness-copy"><div className="ready-state"><span className="h-1.5 w-1.5 bg-success rounded-full"/>{checkin?score>=75?'Pronta para evoluir':score>=50?'Respeite seu ritmo':'Priorize a recuperação':'Vamos ouvir seu corpo'}</div><h3>{checkin?score>=75?'Hoje é um bom dia\npara ir além.':'Um passo de cada vez.':'Como você está hoje?'}</h3><p className="subtle">{checkin?<><Moon size={12} className="inline mr-1"/>{checkin.sleep}h de sono · Energia {checkin.energy}/10</>:'Sono, energia e recuperação.'}</p></div></div><Button variant="ghost" className="checkin-link p-0 h-auto" onClick={()=>setModal('checkin')}>{checkin?<><Check size={13}/> Check-in concluído</>:'Fazer check-in de 10 segundos'}<ArrowUpRight size={13}/></Button></section><WorkoutCover/><StreakCard/></div><div className="dashboard-column"><NutritionCard/><div className="mini-grid"><section className="panel mini-panel"><div className="flex justify-between items-center"><h2><Droplets size={16} className="text-water"/> Hidratação</h2><Button variant="ghost" size="icon" aria-label="Adicionar 250 ml de água" className="text-water h-6 w-6" onClick={()=>void addWater()}><Plus size={15}/></Button></div><div className="mini-value">{(water/1000).toLocaleString('pt-BR')} <span>/ 2,5 L</span></div><div className="water-ticks">{Array.from({length:10},(_,i)=><i key={i} className={water>i*250?'filled':''}/>)}</div><p className="small-label mt-3">Um gole de cada vez.</p></section><section className="panel mini-panel"><h2><Footprints size={16} className="text-primary"/> Movimento</h2><div className="mini-value">{demo?'6.240':'—'} <span>passos</span></div><div className="step-bars" aria-hidden="true">{[20,35,28,55,42,68,55,83,70,100,79,91].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div><p className="small-label mt-3">{demo?'78% da meta de 8.000':'Saúde ainda não conectada'}</p></section></div><section className="panel insight-panel"><div className="insight-icon"><Sparkles size={20}/></div><div><h3>Seu coach está com você.</h3><p>{demo?'Consistência vale mais que perfeição. Ajuste seu plano ao seu dia, não o contrário.':'Seu plano acompanha sua realidade. Conte como você está se sentindo.'}</p><Button variant="ghost" className="text-primary p-0 h-auto text-xs mt-3" asChild><Link to="/ia">Conversar com a IA <ArrowUpRight size={13}/></Link></Button></div></section><div className="px-2 pt-2"><p className="eyebrow text-primary mb-2">O SEU MELHOR INVESTIMENTO É VOCÊ.</p><p className="subtle text-xs">Não se compare com ontem. Construa o amanhã.</p></div></div></div></>
 }
