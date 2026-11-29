@@ -86,21 +86,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "FORMA — Sua evolução, todos os dias" },
-      { name: "description", content: "Seu coach pessoal de treino e alimentação para recomposição corporal." },
+      {
+        name: "description",
+        content: "Seu coach pessoal de treino e alimentação para recomposição corporal.",
+      },
       { name: "author", content: "FORMA" },
+      { name: "theme-color", content: "#0a0a0a" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
       { property: "og:title", content: "FORMA — Sua evolução, todos os dias" },
-      { property: "og:description", content: "Seu coach pessoal de treino e alimentação para recomposição corporal." },
+      {
+        property: "og:description",
+        content: "Seu coach pessoal de treino e alimentação para recomposição corporal.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/app-icon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/app-icon.svg" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,10 +140,22 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return;
+    void navigator.serviceWorker.register("/service-worker.js").catch((error: unknown) => {
+      console.error("Could not register the FORMA service worker.", error);
+    });
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <FormaProvider><AppShell><Outlet /></AppShell><Toaster theme="dark" position="top-center" /></FormaProvider> breaks all child routes. */}
-      <FormaProvider><AppShell><Outlet /></AppShell><Toaster theme="dark" position="top-center" /></FormaProvider>
+      <FormaProvider>
+        <AppShell>
+          <Outlet />
+        </AppShell>
+        <Toaster theme="dark" position="top-center" />
+      </FormaProvider>
     </QueryClientProvider>
   );
 }

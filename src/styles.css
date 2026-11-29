@@ -18,3 +18,28 @@
 @keyframes flame{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
 @media(max-width:700px){.app-shell{padding:23px 20px 125px}.topbar{margin-bottom:29px}.wordmark{font-size:24px}.brand-symbol{transform:skew(-12deg) scale(.85);margin-right:-3px}.top-actions{gap:8px}.greeting{margin-bottom:23px;align-items:flex-start}.greeting h1{font-size:27px;margin:8px 0 6px}.greeting .eyebrow{font-size:9px}.date-pill{font-size:10px;padding:7px 9px;margin-top:6px}.date-pill svg{width:12px}.greeting .subtle{font-size:11px}.dashboard-grid{grid-template-columns:1fr;gap:18px}.dashboard-column{gap:18px}.panel{padding:20px;border-radius:25px}.readiness-ring{width:90px;height:90px}.ring-center strong{font-size:29px}.readiness-body{gap:20px}.readiness-copy h3{font-size:16px}.readiness-copy .subtle{font-size:11px}.ready-panel .panel-header{margin-bottom:16px}.checkin-link{margin-top:12px}.workout-cover{min-height:253px;padding:22px}.workout-cover h2{font-size:31px}.workout-cover img{object-position:62% center}.streak-panel{order:3}.nutrition-body{gap:20px}.calorie-ring{width:132px;height:132px}.mini-grid{gap:14px}.mini-panel{padding:18px;min-height:180px}.mini-value{font-size:27px}.bottom-nav{bottom:18px;padding:12px 6px;border-radius:24px}.two-columns{grid-template-columns:1fr}.page-title{font-size:28px}.page-heading{margin-bottom:23px}.progress-stats{gap:9px}.stat-card{padding:15px}.stat-card strong{font-size:28px}.stat-card .subtle{font-size:10px}.chat-suggestions{gap:8px}.chat-suggestions button{font-size:11px}.footer-note{font-size:9px}.greeting .date-desktop{display:none}.heatmap{gap:4px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.lock-screen{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,oklch(.19 .04 8),var(--background) 65%)}
+.lock-card{width:min(100%,410px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 28px;border:1px solid var(--border);border-radius:28px;background:var(--card);text-align:center;box-shadow:0 24px 80px var(--overlay)}
+.lock-app-icon{border:1px solid var(--border);border-radius:22px;margin-bottom:8px}
+.lock-card h1{font-family:var(--font-display);font-size:27px}
+.lock-actions{width:100%;display:flex;flex-direction:column;gap:13px;margin-top:12px}
+.lock-actions>label{font-size:12px;color:var(--muted-foreground);text-align:left}
+.lock-actions .otp-entry{font-size:27px;letter-spacing:12px}
+.lock-inline-error{font-size:12px;color:var(--primary)}
+.lock-error{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;color:var(--primary);padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--secondary)}
+.lock-error p{font-size:12px;line-height:1.6}
+.lock-disclaimer{display:flex;align-items:flex-start;justify-content:center;gap:7px;margin-top:15px;color:var(--muted-foreground);font-size:10px;line-height:1.6}
+.lock-disclaimer svg{flex-shrink:0;color:var(--primary)}
+.exercise-animation{display:flex;flex-direction:column;align-items:center;gap:5px;margin:17px auto 20px;color:var(--muted-foreground);font-size:10px}
+.exercise-animation svg{width:190px;height:142px;overflow:visible}
+.exercise-animation svg path,.exercise-animation svg circle{fill:none;stroke:var(--foreground);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.exercise-animation svg .demo-head{fill:var(--primary);stroke:var(--primary)}
+.exercise-animation svg .demo-load{stroke:var(--primary);stroke-width:5}
+.exercise-animation svg .demo-ground{stroke:var(--border);stroke-width:2}
+.exercise-animation.push .demo-load{transform-box:fill-box;transform-origin:center;animation:demo-press 1.8s ease-in-out infinite}
+.exercise-animation.pull .demo-load{transform-box:fill-box;transform-origin:center;animation:demo-row 1.8s ease-in-out infinite}
+.exercise-animation.lower .demo-body,.exercise-animation.lower .demo-leg{transform-box:fill-box;transform-origin:center;animation:demo-squat 1.8s ease-in-out infinite}
+@keyframes demo-press{0%,100%{transform:translateY(16px)}50%{transform:translateY(-8px)}}
+@keyframes demo-row{0%,100%{transform:translateY(-3px)}50%{transform:translateY(9px)}}
+@keyframes demo-squat{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media(max-width:480px){.lock-card{padding:30px 22px}.lock-card h1{font-size:24px}}

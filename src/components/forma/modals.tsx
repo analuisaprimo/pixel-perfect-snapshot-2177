@@ -1,20 +1,12 @@
 import { useState, type FormEvent } from 'react';
-import { LockKeyhole, Mail, ArrowRight, Sparkles, Heart, Check } from 'lucide-react';
+import { ArrowRight, Sparkles, Heart, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useForma } from './provider';
 import { supabase } from '@/integrations/supabase/client';
 import { localDay, readiness, type Profile } from '@/lib/forma';
-export function AppModals(){const {modal,setModal}=useForma();return <Dialog open={modal!==null} onOpenChange={open=>{if(!open)setModal(null)}}><DialogContent><DialogTitle>{modal==='auth'?'Sua melhor versão começa aqui':modal==='profile'?'Seu plano, do seu jeito':modal==='checkin'?'Como você está hoje?':'Registrar refeição'}</DialogTitle><DialogDescription>{modal==='auth'?'Acesse sua conta FORMA com um código enviado ao seu e-mail.':modal==='profile'?'Vamos conhecer seu ponto de partida.':modal==='checkin'?'10 segundos para cuidar de você.':'Cada refeição faz parte da sua evolução.'}</DialogDescription>{modal==='auth'?<AuthForm/>:modal==='profile'?<ProfileForm/>:modal==='checkin'?<CheckinForm/>:modal==='meal'?<MealForm/>:null}</DialogContent></Dialog>}
-function AuthForm(){
- const {setModal}=useForma();const [email,setEmail]=useState(''),[code,setCode]=useState(''),[sent,setSent]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
- async function submit(e:FormEvent){e.preventDefault();setError('');setBusy(true);try{
-  if(!sent){const r=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin,shouldCreateUser:true}});if(r.error)throw r.error;setSent(true)}
-  else{const r=await supabase.auth.verifyOtp({email,token:code,type:'email'});if(r.error)throw r.error;setModal(null);toast.success('Bem-vinda ao FORMA!')}
- }catch(e){setError(e instanceof Error?e.message:'Não foi possível entrar.')}finally{setBusy(false)}}
- return <form className="modal-form" onSubmit={submit}><div className="lock-symbol"><LockKeyhole size={30}/></div><div className="auth-brand">FORMA</div>{sent?<><label>Código recebido por e-mail<input className="otp-entry" aria-label="Código de acesso" inputMode="numeric" pattern="[0-9]{6,8}" minLength={6} maxLength={8} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,''))} required autoComplete="one-time-code"/></label><p className="subtle">Confira também a caixa de spam. Se o e-mail trouxer um link de acesso, você pode abri-lo.</p></>:<label>Seu e-mail<input type="email" autoComplete="email" placeholder="voce@exemplo.com" value={email} onChange={e=>setEmail(e.target.value)} required/></label>}{error&&<p className="text-primary text-xs" role="alert">{error}</p>}<Button variant="coral" type="submit" disabled={busy}>{busy?'Aguarde…':sent?'Entrar no FORMA':'Receber código'}{sent?<ArrowRight/>:<Mail/>}</Button>{sent&&<Button variant="ghost" type="button" onClick={()=>{setSent(false);setCode('')}}>Usar outro e-mail / reenviar</Button>}<p className="subtle text-center text-xs">Seus dados são pessoais. Seu progresso também.</p></form>
-}
+export function AppModals(){const {modal,setModal}=useForma();return <Dialog open={modal!==null} onOpenChange={open=>{if(!open)setModal(null)}}><DialogContent><DialogTitle>{modal==='profile'?'Seu plano, do seu jeito':modal==='checkin'?'Como você está hoje?':'Registrar refeição'}</DialogTitle><DialogDescription>{modal==='profile'?'Vamos conhecer seu ponto de partida.':modal==='checkin'?'10 segundos para cuidar de você.':'Cada refeição faz parte da sua evolução.'}</DialogDescription>{modal==='profile'?<ProfileForm/>:modal==='checkin'?<CheckinForm/>:modal==='meal'?<MealForm/>:null}</DialogContent></Dialog>}
 function ProfileForm(){
  const {profile,user,updateDemo,setModal,refresh}=useForma();const [draft,setDraft]=useState<Profile>(profile),[step,setStep]=useState(0),[busy,setBusy]=useState(false);
  function field(key:keyof Profile,value:string|number){setDraft(p=>({...p,[key]:value}))}
