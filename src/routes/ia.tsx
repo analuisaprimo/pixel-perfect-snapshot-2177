@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useForma } from "@/components/forma/context";
 import { PageHeading } from "@/components/forma/widgets";
 import { askCoach } from "@/lib/coach.functions";
+import { createRecordId, starterExercises } from "@/lib/forma";
 
 export const Route = createFileRoute("/ia")({
   validateSearch: z.object({ prompt: z.string().max(300).optional() }),
@@ -29,7 +30,8 @@ export const Route = createFileRoute("/ia")({
 
 function Coach() {
   const { prompt } = Route.useSearch();
-  const { user, messages, refresh, profile } = useForma();
+  const { accessCode, messages, profile, meals, checkins, workouts, workoutSets, updateRecords } =
+    useForma();
   const ask = useServerFn(askCoach);
   const [input, setInput] = useState(prompt ?? "");
   const [busy, setBusy] = useState(false);
@@ -40,21 +42,51 @@ function Coach() {
 
   async function send(message: string) {
     if (!message.trim() || busy) return;
-    if (!user) {
-      setError("Sua sessão segura ainda está sendo preparada. Tente novamente em instantes.");
+    if (!accessCode) {
+      setError("Desbloqueie o aplicativo com o código antes de conversar com o coach.");
       return;
     }
     setBusy(true);
     setError("");
     setPending(message);
     try {
-      await ask({ data: { message } });
+      const { text } = await ask({
+        data: {
+          accessCode,
+          message,
+          context: {
+            profile,
+            meals: meals.slice(0, 14),
+            checkins: checkins.slice(0, 14),
+            workouts: workouts.slice(0, 14),
+            workoutSets: workoutSets.slice(-60),
+            messages: messages.slice(-10).map(({ role, content }) => ({ role, content })),
+            exerciseLibrary: starterExercises,
+          },
+        },
+      });
+      try {
+        const now = new Date().toISOString();
+        updateRecords({
+          messages: [
+            ...messages,
+            { id: createRecordId("message"), role: "user", content: message, created_at: now },
+            { id: createRecordId("message"), role: "assistant", content: text, created_at: now },
+          ],
+        });
+      } catch (saveError) {
+        setError(
+          saveError instanceof Error
+            ? `O coach respondeu, mas a conversa não foi salva: ${saveError.message}`
+            : "O coach respondeu, mas não foi possível salvar a conversa.",
+        );
+        return;
+      }
       setInput("");
-      await refresh();
       setPending("");
     } catch {
       setError(
-        "Não foi possível conversar com o coach agora. Seu texto foi preservado; tente mais tarde.",
+        "Não foi possível conversar com o coach agora. Seu texto continua no campo; tente novamente.",
       );
       setPending("");
     } finally {
@@ -144,7 +176,8 @@ function Coach() {
         </Button>
       </form>
       <p className="subtle text-xs text-center mt-4 flex gap-2 justify-center items-center">
-        <ShieldCheck size={13} /> Seus registros são usados para personalizar a orientação.
+        <ShieldCheck size={13} /> Seu perfil e histórico são enviados ao serviço de IA para
+        personalizar a orientação.
       </p>
     </div>
   );

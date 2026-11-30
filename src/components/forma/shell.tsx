@@ -8,6 +8,7 @@ import {
   ChartNoAxesCombined,
   Bell,
   LockKeyhole,
+  ShieldAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useForma } from "./context";
@@ -15,7 +16,7 @@ import { AppModals } from "./modals";
 import { LockScreen } from "./lock-screen";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { profile, demo, setModal, locked, loading, lock, authError, user } = useForma();
+  const { profile, setModal, locked, loading, lock, storageError } = useForma();
   const path = useLocation({ select: (location) => location.pathname });
   const nav = [
     { to: "/" as const, label: "Hoje", icon: Home },
@@ -25,11 +26,26 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/progresso" as const, label: "Progresso", icon: ChartNoAxesCombined },
   ];
 
-  if (locked || (authError && !user)) return <LockScreen />;
+  if (locked) return <LockScreen />;
+  if (storageError)
+    return (
+      <main className="lock-screen">
+        <div className="lock-card">
+          <ShieldAlert className="mx-auto text-primary" size={28} />
+          <h1 className="mt-4">Dados locais indisponíveis.</h1>
+          <p className="subtle mt-3" role="alert">
+            {storageError}
+          </p>
+          <Button variant="secondary" className="mt-5" onClick={() => window.location.reload()}>
+            Tentar novamente
+          </Button>
+        </div>
+      </main>
+    );
   if (loading)
     return (
       <main className="lock-screen">
-        <p className="subtle">Conectando ao seu espaço FORMA…</p>
+        <p className="subtle">Abrindo seu espaço FORMA…</p>
       </main>
     );
 
@@ -72,11 +88,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
         <footer className="footer-note">
           Orientação educativa, não substitui médico, nutricionista ou personal.
-          {demo && (
-            <div className="demo-badge justify-center mt-3">
-              <span className="h-1 w-1 bg-primary rounded-full" /> Prévia com dados de exemplo
-            </div>
-          )}
         </footer>
       </div>
       <nav className="bottom-nav" aria-label="Navegação principal">

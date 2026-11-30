@@ -25,7 +25,9 @@ npm run dev
 
 ## App access and installation
 
-- Enable **Anonymous sign-ins** in the connected Supabase/Lovable authentication settings. The app creates an anonymous, owner-scoped session after local unlock; no email is requested. That identity is tied to the browser/device and cannot be recovered on another device or after browser storage is cleared.
-- The `623592` shared access code is checked by a server function and can be overridden with the server-only `FORMA_ACCESS_CODE` environment variable. It is not a personal account or a substitute for user-specific authentication. A device passkey is a local interface lock.
-- Passkey/biometric unlock requires a supported platform authenticator and a secure origin (HTTPS, or localhost during development). Install the PWA from the browser's install/add-to-home-screen menu.
-- Weekly meal and training plans are not yet persisted. The current schema stores logged meals, workouts, and completed sets; plan editing and automatic AI plan updates require tables added through the Lovable editor.
+- Access is by the shared code only. The server verifies it; set the server-only `FORMA_ACCESS_CODE` environment variable to change the default.
+- Profiles, meals, check-ins, workouts, exercise sets, and coach conversations are saved in this browser. They are not encrypted or synchronized to another device, and clearing this browser's site data permanently removes them.
+- Records that existed only in a previous cloud setup are not automatically imported.
+- Coach requests send the selected local profile and history to the Lovable AI Gateway. The app does not use a database or cloud account for user records.
+- Install the PWA from the browser's install/add-to-home-screen menu.
+- Weekly meal and training plans are not yet persisted. The app currently saves logged meals, workouts, and completed sets locally; plan editing and automatic AI plan updates are not implemented.

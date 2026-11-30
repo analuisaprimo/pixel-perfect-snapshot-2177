@@ -1,4 +1,4 @@
-const CACHE_NAME = "forma-shell-v1";
+const CACHE_NAME = "forma-shell-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -27,14 +27,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (
-    request.method !== "GET" ||
-    url.origin !== self.location.origin ||
-    url.pathname.startsWith("/auth/") ||
-    url.pathname.startsWith("/rest/") ||
-    url.pathname.startsWith("/functions/")
-  )
-    return;
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
