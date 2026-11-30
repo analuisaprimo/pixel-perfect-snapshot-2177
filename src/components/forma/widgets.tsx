@@ -1,7 +1,7 @@
 import { Flame, Check, ArrowUpRight, Clock, Dumbbell, Play, Utensils, Plus, Sparkles } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
-import { useForma } from './provider';
+import { useForma } from './context';
 import { nutritionTargets, localDay, streakDays } from '@/lib/forma';
 import workoutImage from '@/assets/upper-workout.jpg';
 export function Ring({value,max=100,calories=false,label,caption}:{value:number;max?:number;calories?:boolean;label:string;caption:string}){

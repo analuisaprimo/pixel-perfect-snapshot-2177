@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Fingerprint, LockKeyhole, ShieldAlert, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useForma } from "./provider";
+import { useForma } from "./context";
 import { verifyAccessCode } from "@/lib/access.functions";
 const PASSKEY_STORAGE_KEY = "forma.device-passkey";
 

@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { Activity, ArrowUpRight, Moon, Droplets, Footprints, Plus, Sparkles, CalendarDays, Check } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
-import { useForma } from '@/components/forma/provider';
+import { useForma } from '@/components/forma/context';
 import { Ring, WorkoutCover, NutritionCard, StreakCard } from '@/components/forma/widgets';
 import { localDay, readiness } from '@/lib/forma';
 import { supabase } from '@/integrations/supabase/client';

@@ -10,7 +10,7 @@ import {
   LockKeyhole,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useForma } from "./provider";
+import { useForma } from "./context";
 import { AppModals } from "./modals";
 import { LockScreen } from "./lock-screen";
 

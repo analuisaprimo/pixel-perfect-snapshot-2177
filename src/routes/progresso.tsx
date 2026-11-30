@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Flame, Trophy, CalendarCheck, TrendingUp, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useForma } from '@/components/forma/provider';
+import { useForma } from '@/components/forma/context';
 import { PageHeading, StreakCard } from '@/components/forma/widgets';
 import { streakDays, localDay } from '@/lib/forma';
 export const Route=createFileRoute('/progresso')({head:()=>({meta:[{title:'FORMA — Sua evolução'},{name:'description',content:'Acompanhe constância, treinos concluídos e seus primeiros passos rumo à recomposição corporal.'},{property:'og:title',content:'FORMA — Sua evolução'},{property:'og:description',content:'Cada check-in conta. Celebre sua constância.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Progress});

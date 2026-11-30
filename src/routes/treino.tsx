@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { PageHeading, WorkoutCover } from '@/components/forma/widgets';
-import { useForma } from '@/components/forma/provider';
+import { useForma } from '@/components/forma/context';
 import { supabase } from '@/integrations/supabase/client';
 import { localDay, starterExercises, type Exercise } from '@/lib/forma';
 export const Route=createFileRoute('/treino')({head:()=>({meta:[{title:'FORMA — Seu treino'},{name:'description',content:'Execute seu treino, registre séries e respeite seu ritmo com o FORMA.'},{property:'og:title',content:'FORMA — Seu treino'},{property:'og:description',content:'Seu treino de força, série por série.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Training});

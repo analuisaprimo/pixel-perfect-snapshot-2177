@@ -5,7 +5,7 @@ import { Plus, Utensils, Check, Trash2, ShoppingBasket, Sparkles } from 'lucide-
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog,DialogContent,DialogTitle,DialogDescription } from '@/components/ui/dialog';
-import { useForma } from '@/components/forma/provider';
+import { useForma } from '@/components/forma/context';
 import { PageHeading,NutritionCard } from '@/components/forma/widgets';
 import { supabase } from '@/integrations/supabase/client';
 import { localDay,type Meal } from '@/lib/forma';

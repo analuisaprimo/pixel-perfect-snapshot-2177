@@ -3,7 +3,7 @@ import { ArrowRight, Sparkles, Heart, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useForma } from './provider';
+import { useForma } from './context';
 import { supabase } from '@/integrations/supabase/client';
 import { localDay, readiness, type Profile } from '@/lib/forma';
 export function AppModals(){const {modal,setModal}=useForma();return <Dialog open={modal!==null} onOpenChange={open=>{if(!open)setModal(null)}}><DialogContent><DialogTitle>{modal==='profile'?'Seu plano, do seu jeito':modal==='checkin'?'Como você está hoje?':'Registrar refeição'}</DialogTitle><DialogDescription>{modal==='profile'?'Vamos conhecer seu ponto de partida.':modal==='checkin'?'10 segundos para cuidar de você.':'Cada refeição faz parte da sua evolução.'}</DialogDescription>{modal==='profile'?<ProfileForm/>:modal==='checkin'?<CheckinForm/>:modal==='meal'?<MealForm/>:null}</DialogContent></Dialog>}

@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { Sparkles, ArrowUp, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useForma } from "@/components/forma/provider";
+import { useForma } from "@/components/forma/context";
 import { PageHeading } from "@/components/forma/widgets";
 import { askCoach } from "@/lib/coach.functions";
 

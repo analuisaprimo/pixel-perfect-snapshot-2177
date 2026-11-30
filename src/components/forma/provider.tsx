@@ -1,13 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
 import type { User } from '@supabase/supabase-js';
-import { demoProfile, localDay, type Profile, type Meal, type Checkin, type Workout, type CoachMessage } from '@/lib/forma';
-export type ModalKind='profile'|'checkin'|'meal'|null;
-type Records={profile:Profile;meals:Meal[];checkins:Checkin[];workouts:Workout[];messages:CoachMessage[]};
-type FormaContext=Records & {user:User|null;loading:boolean;demo:boolean;locked:boolean;authError:string;modal:ModalKind;setModal:(m:ModalKind)=>void;unlock:()=>void;lock:()=>void;retryAuth:()=>void;refresh:()=>Promise<void>;updateDemo:(patch:Partial<Records>)=>void};
-const Context=createContext<FormaContext|null>(null);
+import { demoProfile, localDay } from '@/lib/forma';
+import { Context, type ModalKind, type Records } from './context';
 function makePreview():Records {
  const days=Array.from({length:4},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return localDay(d)});
  return {profile:demoProfile,meals:[{id:'demo-meal',user_id:'demo',day:localDay(),name:'Almoço · frango, arroz e feijão',calories:840,protein:72,carbs:92,fat:20,created_at:''}],checkins:days.map((day,i)=>({id:`demo-${i}`,user_id:'demo',day,sleep:7.5,energy:9,soreness:3,water:i===0?1500:2000})),workouts:[],messages:[]};
@@ -63,4 +60,3 @@ export function FormaProvider({children}:{children:ReactNode}) {
  const loading=!locked&&(!authReady||creatingUser||(!user&&!authError)||(!!user&&query.isPending));
  return <Context.Provider value={{...records,user,loading,demo:!user,locked,authError,modal,setModal,unlock,lock,retryAuth,refresh,updateDemo:patch=>setPreview(current=>({...current??empty,...patch}))}}>{query.isError&&!locked&&<div className="p-4 text-center text-primary">Não foi possível carregar seus registros. Tente entrar novamente.</div>}{children}</Context.Provider>;
 }
-export function useForma(){const c=useContext(Context);if(!c)throw new Error('FORMA context missing');return c}

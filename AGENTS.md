@@ -32,5 +32,6 @@ use the editor.
 ## FORMA architecture
 - Implement this project as a mobile-first TanStack web app; native-only capabilities are outside this template's runtime.
 - Share session and private records through FormaProvider, with public preview screens and owner-scoped Cloud writes; preview data is in-memory and never seeded into user accounts.
+- Keep the shared FORMA context and hook in a non-component module and import consumers from it; this preserves context identity across provider Fast Refresh updates.
 - Keep health calculations in src/lib/forma.ts and exercise starter data aligned with the database seed so rules can be tested independently.
 - Execute contextual coach calls only in an authenticated server function through the AI Gateway; query records as the caller and never expose server credentials.
