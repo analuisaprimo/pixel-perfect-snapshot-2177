@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { Fingerprint, LockKeyhole, ShieldAlert, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useForma } from "./provider";
+import { verifyAccessCode } from "@/lib/access.functions";
 
-const ACCESS_CODE = "623501";
 const PASSKEY_STORAGE_KEY = "forma.device-passkey";
 
 function storedCredentialId(): Uint8Array<ArrayBuffer> | null {
@@ -124,9 +124,19 @@ export function LockScreen() {
     }
   }
 
-  function submitCode(event: FormEvent<HTMLFormElement>) {
+  async function submitCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (code !== ACCESS_CODE) {
+    setBusy(true);
+    let ok = false;
+    try {
+      ok = (await verifyAccessCode({ data: { code } })).ok;
+    } catch {
+      setError("Não foi possível verificar o código. Tente novamente.");
+      setBusy(false);
+      return;
+    }
+    setBusy(false);
+    if (!ok) {
       setError("Código incorreto. Tente novamente.");
       return;
     }
@@ -174,7 +184,7 @@ export function LockScreen() {
             )}
           </div>
         ) : (
-          <form className="lock-actions" onSubmit={submitCode}>
+          <form className="lock-actions" onSubmit={(event) => void submitCode(event)}>
             <label htmlFor="forma-access-code">Código de acesso</label>
             <input
               id="forma-access-code"
