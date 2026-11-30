@@ -3,7 +3,7 @@ import { Fingerprint, LockKeyhole, ShieldAlert, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useForma } from "./provider";
 
-const ACCESS_CODE = "623501";
+const ACCESS_CODE = "623592";
 const PASSKEY_STORAGE_KEY = "forma.device-passkey";
 
 function storedCredentialId(): Uint8Array<ArrayBuffer> | null {

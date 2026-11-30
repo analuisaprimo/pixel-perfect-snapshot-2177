@@ -26,6 +26,6 @@ npm run dev
 ## App access and installation
 
 - Enable **Anonymous sign-ins** in the connected Supabase/Lovable authentication settings. The app creates an anonymous, owner-scoped session after local unlock; no email is requested. That identity is tied to the browser/device and cannot be recovered on another device or after browser storage is cleared.
-- The `623501` code and device passkey are local interface locks, not account authentication. The code is included in client code and must not be treated as protection against a technically capable user.
+- The `623592` code and device passkey are local interface locks, not account authentication. The code is included in client code and must not be treated as protection against a technically capable user.
 - Passkey/biometric unlock requires a supported platform authenticator and a secure origin (HTTPS, or localhost during development). Install the PWA from the browser's install/add-to-home-screen menu.
 - Weekly meal and training plans are not yet persisted. The current schema stores logged meals, workouts, and completed sets; plan editing and automatic AI plan updates require tables added through the Lovable editor.
