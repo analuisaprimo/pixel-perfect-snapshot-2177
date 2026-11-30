@@ -142,6 +142,27 @@ function RootComponent() {
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
+    if (!import.meta.env.PROD) {
+      void navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) =>
+          Promise.all(registrations.map((registration) => registration.unregister())),
+        )
+        .catch((error: unknown) =>
+          console.error("Could not unregister the development service worker.", error),
+        );
+      void caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys.filter((key) => key.startsWith("forma-shell-")).map((key) => caches.delete(key)),
+          ),
+        )
+        .catch((error: unknown) =>
+          console.error("Could not clear the development app cache.", error),
+        );
+      return;
+    }
     void navigator.serviceWorker.register("/service-worker.js").catch((error: unknown) => {
       console.error("Could not register the FORMA service worker.", error);
     });

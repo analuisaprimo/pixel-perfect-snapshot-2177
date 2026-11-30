@@ -35,7 +35,7 @@ export function FormaProvider({children}:{children:ReactNode}) {
   void supabase.auth.signInAnonymously().then(({data,error})=>{
    if(!active)return;
    if(error){
-    setAuthError('Não foi possível criar sua sessão sem e-mail. Ative o acesso anônimo no Supabase/Lovable e tente novamente.');
+    setAuthError('O login não usa e-mail, mas o Supabase está recusando a sessão anônima. Ative "Anonymous sign-ins" no Supabase/Lovable e tente novamente.');
     setLocked(true);
    }else if(!data.user){
     setAuthError('O Supabase não retornou uma sessão anônima. Tente novamente.');
